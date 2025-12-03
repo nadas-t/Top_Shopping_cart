@@ -4,6 +4,9 @@ This project is a React-based shopping cart built as a solution to The Odin Proj
 
 **Repository**: `Top_Shopping_cart`
 
+**Link to preview**:
+https://top-shopping-cart-one.vercel.app/shop
+
 **Summary**
 
 - A small React app that fetches product data from a public API, displays products in a responsive card grid, and lets users add/remove items from a cart.
