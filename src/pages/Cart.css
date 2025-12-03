@@ -1,0 +1,181 @@
+/* Cart page layout: items on left, checkout on right */
+.Cart {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+.cart-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.Checkout {
+  background: linear-gradient(180deg, #0f172a, #0b1320);
+  color: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.24);
+  position: sticky;
+  top: 80px;
+}
+.Checkout h3 {
+  margin: 0 0 0.75rem 0;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+}
+.checkout-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-direction: column;
+}
+.checkout-button {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: #fff;
+  padding: 0.65rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.checkout-button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.clear-button {
+  background: transparent;
+  color: #ffdede;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Empty cart */
+.empty-cart {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  border: 1px dashed rgba(15, 23, 42, 0.06);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.02),
+    rgba(11, 19, 32, 0.01)
+  );
+  margin: 0 auto;
+  max-width: 640px;
+}
+.empty-cart p {
+  margin: 0 0 0.75rem 0;
+  color: #0b1220;
+  font-weight: 600;
+}
+.go-shop-button {
+  display: inline-block;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Add more products button under cart items */
+.add-more-wrap {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+.add-more-button {
+  display: inline-block;
+  background: linear-gradient(90deg,#10b981,#059669);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(6,95,70,0.08);
+}
+.add-more-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Card item spacing improvements */
+.cart-items > * {
+  margin: 0;
+}
+
+/* Small utility for headings inside cart */
+.Cart > h1 {
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+  color: #0b1220;
+}
+
+@media (max-width: 880px) {
+  .cart-grid {
+    grid-template-columns: 1fr;
+  }
+  .Checkout {
+    position: relative;
+    top: 0;
+    margin-top: 1rem;
+  }
+}
+/* Modal styles for checkout confirmation */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.5);
+  z-index: 120;
+  padding: 1rem;
+}
+.modal-dialog {
+  background: #ffffff;
+  color: #0b1220;
+  max-width: 520px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 16px 48px rgba(2, 6, 23, 0.28);
+}
+.modal-dialog h4 {
+  margin: 0 0 0.5rem 0;
+}
+.modal-dialog p {
+  margin: 0 0 1rem 0;
+  color: #374151;
+}
+.modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* make empty message span both grid columns and center horizontally */
+.cart-grid .empty-cart {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+/* Stronger red for modal Close button to improve contrast */
+.modal-dialog .clear-button {
+  color: #b91c1c; /* stronger red */
+  border-color: rgba(185, 28, 28, 0.16);
+  background: rgba(185, 28, 28, 0.04);
+}
+.modal-dialog .clear-button:hover {
+  background: rgba(185, 28, 28, 0.1);
+}

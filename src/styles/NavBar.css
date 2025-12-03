@@ -1,0 +1,69 @@
+/* Simple responsive navbar styles */
+.NavBar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, #0f172a, #0b1320);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.6);
+}
+.NavBar .nav-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.NavBar .brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.NavBar .nav-links {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.NavBar .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.NavBar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+.NavBar .nav-link.active {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.18);
+}
+.NavBar .cart-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Mobile: wrap links to multiple lines */
+@media (max-width: 560px) {
+  .NavBar .nav-container {
+    padding: 0.6rem 0.75rem;
+  }
+  .NavBar .nav-links {
+    gap: 0.25rem;
+  }
+  .NavBar .nav-link {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.95rem;
+  }
+}
